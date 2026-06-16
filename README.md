@@ -17,4 +17,23 @@ The project is split into separate modules to enforce clean code and separation 
 - `models.py`: Contains the core `Task` class and the `TaskManager` handling data logic and sorting queries.
 - `todo.py`: The entry point managing the interface and parsing command-line flags.
 
+---
 
+## 🛠️ Installation & Usage
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/your-ebrahimdev3/cli-todo-app.git](https://github.com/your-ebrahimdev3/cli-todo-app.git)
+   cd cli-todo-app
+Run the application:
+The application uses built-in Python modules, so no extra installations (pip) are required.
+Show Help Menu:
+  python todo.py -h
+Add a Task:
+  python todo.py add "Complete modular project structure" --category Urgent
+List All Tasks (Sorted by priority):
+  python todo.py list --sort category
+Mark a Task as Completed:
+  python todo.py complete <task_id>
+Delete a Task:
+  python todo.py delete <task_id>
