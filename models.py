@@ -12,6 +12,41 @@ class Task:
 class TaskManager:
     """Class responsible for handling CRUD operations and sorting."""
     
+    def complete_task(self, task_id):
+        """Updates a task's category to 'Completed' based on its ID."""
+        conn = self._get_connection()
+        cursor = conn.cursor()
+        
+        cursor.execute("SELECT id FROM tasks WHERE id = ?", (task_id,))
+        if not cursor.fetchone():
+            print(f"❌ Error: Task with ID {task_id} does not exist.")
+            conn.close()
+            return
+
+        
+        cursor.execute("UPDATE tasks SET category = 'Completed' WHERE id = ?", (task_id,))
+        conn.commit()
+        conn.close()
+        print(f"✔️ Task [{task_id}] marked as Completed!")
+
+    def delete_task(self, task_id):
+        """Deletes a task from the database based on its ID."""
+        conn = self._get_connection()
+        cursor = conn.cursor()
+        
+        cursor.execute("SELECT id FROM tasks WHERE id = ?", (task_id,))
+        if not cursor.fetchone():
+            print(f"❌ Error: Task with ID {task_id} does not exist.")
+            conn.close()
+            return
+
+
+        cursor.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        conn.commit()
+        conn.close()
+        print(f"🗑️ Task [{task_id}] deleted successfully.")
+
+    
     def __init__(self):
         self.db_name = DB_NAME
 

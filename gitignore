@@ -1,0 +1,6 @@
+# Ignore local SQLite database
+todo_list.db
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
